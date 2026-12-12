@@ -11,7 +11,7 @@ variable "VERSION" {
 
 variable "CODEX_VERSION" {
   // renovate: datasource=npm depName=@openai/codex
-  default = "0.177.1"
+  default = "0.177.3"
 }
 
 variable "MISE_VERSION" {
