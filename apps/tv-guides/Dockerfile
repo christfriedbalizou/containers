@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 FROM ghcr.io/astral-sh/uv:0.13.15@sha256:9e1afff0fa28872489c48436636abdb8b81f1a7cb4ad2052e73cb28b834f0027 AS uv
-FROM python:3.14.5-alpine3.22@sha256:6b91e66ab2a880ce9ca5a1b91c70f45963ff71ff68268df056336e1a657d5efd AS python-base
+FROM python:3.14.11-alpine3.25@sha256:fc403c2c50f4565c87acd31ec1c134cd3bbd7819a35f3018307515d7ed1f6c86 AS python-base
 
 FROM python-base AS build
 COPY --from=uv /uv /usr/local/bin/uv
@@ -12,6 +12,8 @@ ARG VERSION
 RUN VERSION="$VERSION" .venv/bin/python -c 'import importlib.metadata, os; assert importlib.metadata.version("tv-guides") == os.environ["VERSION"].removeprefix("v")'
 
 FROM python-base AS runtime
+RUN /usr/local/bin/python -m pip uninstall --yes --root-user-action=ignore pip \
+    && ! command -v pip
 RUN addgroup -g 1000 tvguides && adduser -D -u 1000 -G tvguides tvguides \
     && mkdir -p /data && chown 1000:1000 /data && chmod 0700 /data
 ENV PATH="/opt/tv-guides/.venv/bin:${PATH}" \
