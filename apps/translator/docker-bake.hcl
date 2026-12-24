@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=forgejo-tags depName=christfried.balizou/translator
-  default = "v0.13.2"
+  default = "v0.14.0"
 }
 
 variable "SOURCE" {
